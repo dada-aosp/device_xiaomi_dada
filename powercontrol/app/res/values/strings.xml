@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xiaomi 15 Power Control</string>
+    <string name="power_control_title">Charging &amp; Reverse Wireless</string>
+    <string name="power_control_summary">Bypass charging and wireless power share</string>
+    <string name="bypass_charging_title">Bypass charging</string>
+    <string name="bypass_charging_summary">Power the phone directly from the charger without charging the battery</string>
+    <string name="reverse_charging_title">Reverse wireless charging</string>
+    <string name="reverse_charging_summary">Share battery wirelessly with other Qi devices</string>
+    <string name="hal_unavailable">Hardware power control service unavailable</string>
+</resources>

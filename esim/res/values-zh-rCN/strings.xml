@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="esim_title">eSIM</string>
+    <string name="esim_summary">在卡槽 2 上切换实体 SIM 卡与 eSIM</string>
+    <string name="esim_enable_title">在卡槽 2 启用 eSIM</string>
+    <string name="esim_footer">卡槽 2 与实体 SIM 卡 2 复用，开启 eSIM 后将停用实体 SIM 卡 2。</string>
+    <string name="esim_in_use_title">eSIM 正在使用中</string>
+    <string name="esim_in_use_message">请先停用当前启用的 eSIM 配置，再将卡槽 2 切回实体 SIM 卡。</string>
+    <string name="esim_switch_failed">切换 SIM 卡槽模式失败</string>
+</resources>

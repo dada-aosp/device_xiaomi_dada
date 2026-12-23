@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小米 15 供电控制</string>
+    <string name="power_control_title">旁路充电与反向无线充</string>
+    <string name="power_control_summary">旁路直通供电与无线反向充电开关</string>
+    <string name="bypass_charging_title">旁路充电</string>
+    <string name="bypass_charging_summary">连接电源时停止向电池充电，由适配器直接供电（拔电后自动恢复）</string>
+    <string name="reverse_charging_title">反向无线充电</string>
+    <string name="reverse_charging_summary">通过背部无线线圈为其他支持 Qi 协议的设备供电</string>
+    <string name="hal_unavailable">硬件供电控制服务不可用</string>
+</resources>

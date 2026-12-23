@@ -1,0 +1,4 @@
+service vendor.dada_powercontrol /vendor/bin/hw/vendor.xiaomi.dada.powercontrol-service
+    class hal
+    user system
+    group system

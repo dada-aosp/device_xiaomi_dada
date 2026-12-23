@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="esim_title">eSIM</string>
+    <string name="esim_summary">Switch SIM slot 2 between physical SIM and eSIM</string>
+    <string name="esim_enable_title">Use eSIM on slot 2</string>
+    <string name="esim_footer">SIM slot 2 is shared between physical SIM 2 and eSIM. Enabling eSIM disables physical SIM 2.</string>
+    <string name="esim_in_use_title">eSIM is active</string>
+    <string name="esim_in_use_message">Disable active eSIM profiles before switching slot 2 back to physical SIM.</string>
+    <string name="esim_switch_failed">Failed to switch SIM slot mode</string>
+</resources>

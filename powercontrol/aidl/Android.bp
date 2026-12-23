@@ -1,0 +1,29 @@
+aidl_interface {
+    name: "vendor.xiaomi.dada.powercontrol",
+    vendor_available: true,
+    srcs: [
+        "vendor/xiaomi/dada/powercontrol/*.aidl",
+    ],
+    stability: "vintf",
+    owner: "xiaomi",
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            enabled: true,
+            platform_apis: true,
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+    frozen: true,
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+
+}

@@ -1,0 +1,17 @@
+cc_binary {
+    name: "vendor.xiaomi.dada.powercontrol-service",
+    relative_install_path: "hw",
+    init_rc: ["vendor.xiaomi.dada.powercontrol-service.rc"],
+    vintf_fragments: ["vendor.xiaomi.dada.powercontrol-service.xml"],
+    vendor: true,
+    srcs: [
+        "PowerControl.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "vendor.xiaomi.dada.powercontrol-V1-ndk",
+    ],
+}
