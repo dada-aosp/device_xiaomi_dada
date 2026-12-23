@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Xiaomi 15 front camera punch-hole protection and Face Unlock scanning rim -->
+    <bool name="config_enableDisplayCutoutProtection">true</bool>
+    <string translatable="false" name="config_protectedCameraId">1</string>
+    <string translatable="false" name="config_cameraProtectionExcludedPackages">com.google.android.as</string>
+    <string translatable="false" name="config_frontBuiltInDisplayCutoutProtection">
+        M 556,83
+        a 44,44 0 1 0 88,0
+        a 44,44 0 1 0 -88,0
+        Z
+    </string>
+    <integer-array name="config_face_auth_props">
+        <item>600</item>
+        <item>83</item>
+        <item>34</item>
+    </integer-array>
+</resources>

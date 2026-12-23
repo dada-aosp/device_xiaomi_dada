@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Vendor-specific face acquire messages emitted by Xiaomi mifaced (0-indexed). -->
+    <string-array name="face_acquired_vendor">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>Couldn\u2019t verify face</item>
+        <item>Couldn\u2019t verify face</item>
+        <item>Turn head to the left</item>
+        <item>Raise your head</item>
+        <item>Turn head to the right</item>
+        <item>Lower your head</item>
+        <item></item>
+        <item>Hold still</item>
+        <item>Make your eyes visible</item>
+        <item>Open your eyes a bit wider</item>
+        <item>Make your lips visible</item>
+        <item></item>
+        <item></item>
+        <item>Lighting is poor</item>
+        <item>Multiple faces detected</item>
+        <item>Hold still</item>
+        <item>Keep your face fully in view</item>
+        <item></item>
+        <item>Too bright</item>
+        <item>Adjust lighting evenly</item>
+    </string-array>
+</resources>

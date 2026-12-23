@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Adjust the icon padding in status bar for rounded corners. -->
+    <dimen name="rounded_corner_content_padding">69px</dimen>
+
+    <!-- Physical size of a display pixel in microns, used to size the UDFPS icon. -->
+    <item name="pixel_pitch" format="float" type="dimen">55.2</item>
+
+    <dimen name="physical_power_button_center_screen_location_y">1340px</dimen>
+</resources>

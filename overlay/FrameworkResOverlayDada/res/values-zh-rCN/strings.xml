@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="face_acquired_vendor">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item>活体检测未通过</item>
+        <item>活体检测未通过</item>
+        <item>请向左转头</item>
+        <item>请抬头</item>
+        <item>请向右转头</item>
+        <item>请低头</item>
+        <item></item>
+        <item>画面模糊，请保持静止</item>
+        <item>请露出眼睛</item>
+        <item>请睁开眼睛</item>
+        <item>请露出嘴巴</item>
+        <item></item>
+        <item></item>
+        <item>光线不足，请调整角度</item>
+        <item>检测到多张人脸</item>
+        <item>脸部模糊，请保持静止</item>
+        <item>请保持面部完整</item>
+        <item></item>
+        <item>光线太亮</item>
+        <item>光线不均匀，请调整角度</item>
+    </string-array>
+</resources>

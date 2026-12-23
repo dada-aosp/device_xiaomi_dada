@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- NFC always ON support -->
+    <bool name="nfcc_always_on_allowed">true</bool>
+
+    <!-- Enable reader option support -->
+    <bool name="enable_reader_option_support">true</bool>
+
+    <!-- Enable EUICC support for offhost card emulation -->
+    <bool name="enable_euicc_support">true</bool>
+
+    <!-- Enable device owner provisioning over NFC -->
+    <bool name="enable_nfc_provisioning">true</bool>
+
+    <!-- Let the user choose services of the "other" card emulation category -->
+    <bool name="enable_service_for_category_other">true</bool>
+</resources>

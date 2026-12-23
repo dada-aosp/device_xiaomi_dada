@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Whether to show Smooth Display feature in Settings Options -->
+    <bool name="config_show_smooth_display">true</bool>
+
+    <!-- The face HAL opens the front camera itself and renders the enrollment
+         preview into a surface of this size. The preview is shown in
+         a square, so use the only square size the front camera supports. -->
+    <bool name="config_face_enroll_hal_owns_camera">true</bool>
+    <integer name="face_preview_width">2448</integer>
+    <integer name="face_preview_height">2448</integer>
+
+    <integer name="config_vibration_supported_intensity_levels">3</integer>
+    <bool name="config_show_adaptive_connectivity">false</bool>
+</resources>

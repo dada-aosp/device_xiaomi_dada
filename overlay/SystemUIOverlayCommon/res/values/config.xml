@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Doze: does this device support STATE_DOZE? -->
+    <bool name="doze_display_state_supported">true</bool>
+
+    <!-- Doze: check proximity sensor before acting on UDFPS long-press gesture -->
+    <bool name="doze_long_press_proximity_check">true</bool>
+
+    <!-- Pixel tactile shade-opening feedback & faster lock icon interaction -->
+    <bool name="config_vibrateOnIconAnimation">true</bool>
+    <integer name="config_lockIconLongPress">100</integer>
+    <bool name="config_useDeadZone">false</bool>
+</resources>

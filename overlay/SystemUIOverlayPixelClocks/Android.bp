@@ -1,0 +1,7 @@
+runtime_resource_overlay {
+    name: "SystemUIOverlayPixelClocks",
+    system_ext_specific: true,
+    overrides: [
+        "AccessibilityMenu",
+    ],
+}

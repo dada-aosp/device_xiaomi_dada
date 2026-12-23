@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- China-market Xiaomi 15 (ro.boot.hwc=CN) has no physical eSIM hardware -->
+    <integer-array name="non_removable_euicc_slots" />
+    <string-array name="config_telephonyEuiccDeviceCapabilities" translatable="false" />
+</resources>

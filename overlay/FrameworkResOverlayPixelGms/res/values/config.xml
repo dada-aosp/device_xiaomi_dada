@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_icon_mask" translatable="false">M50 0A50 50,0,1,1,50 100A50 50,0,1,1,50 0</string>
+    <bool name="config_useRoundIcon">true</bool>
+    <bool name="config_buttonTextAllCaps">false</bool>
+    <bool name="config_battery_percentage_setting_available">true</bool>
+
+    <fraction name="config_prescaleAbsoluteVolume_index1">100%</fraction>
+    <fraction name="config_prescaleAbsoluteVolume_index2">100%</fraction>
+    <fraction name="config_prescaleAbsoluteVolume_index3">100%</fraction>
+
+    <!-- Align framework component pointers with installed AOSP APEXes and packages -->
+    <string name="config_defaultCaptivePortalLoginPackageName" translatable="false">com.android.captiveportallogin</string>
+    <string name="config_incidentReportApproverPackage" translatable="false">com.android.permissioncontroller</string>
+    <string name="config_systemFinancedDeviceController" translatable="false">com.android.devicelockcontroller</string>
+    <string name="config_defaultModuleMetadataProvider" translatable="false">com.android.modulemetadata</string>
+</resources>
