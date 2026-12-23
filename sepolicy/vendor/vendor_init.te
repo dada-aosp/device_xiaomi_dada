@@ -1,0 +1,9 @@
+set_prop(vendor_init, vendor_fp_prop)
+set_prop(vendor_init, vendor_ssr_prop)
+set_prop(vendor_init, vendor_camera_prop)
+set_prop(vendor_init, vendor_qcc_prop)
+
+allow vendor_init proc_hung_task:file w_file_perms;
+allow vendor_init proc_percpu_pagelist_high_fraction:file w_file_perms;
+dontaudit vendor_init radio_prop:property_service set;
+dontaudit vendor_init radio_prop:file no_rw_file_perms;

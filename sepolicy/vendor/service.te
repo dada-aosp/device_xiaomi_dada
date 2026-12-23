@@ -1,0 +1,14 @@
+type hal_aidlbgservice_service, hal_service_type, service_manager_type;
+type hal_camera_aon_service, hal_service_type, service_manager_type;
+type hal_citsensorservice_xiaomi_service, hal_service_type, service_manager_type;
+type hal_dynamic_camera_service, hal_service_type, service_manager_type;
+type hal_micharge_xiaomi_service, hal_service_type, service_manager_type;
+type hal_misys_xiaomi_service, hal_service_type, service_manager_type;
+type hal_quickcamera_service, hal_service_type, service_manager_type;
+type hal_touchfeature_xiaomi_service, hal_service_type, service_manager_type;
+type hal_xiaomi_fingerprint_service, hal_service_type, service_manager_type;
+
+# dada-specific
+type hal_aek_xiaomi_service, hal_service_type, service_manager_type;
+type hal_dada_powercontrol_service, hal_service_type, service_manager_type;
+type hal_aidl_dms_service, hal_service_type, service_manager_type;

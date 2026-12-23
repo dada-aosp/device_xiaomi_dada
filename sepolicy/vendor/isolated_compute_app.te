@@ -1,0 +1,6 @@
+# Allow Google AICore isolated compute sandbox to access Qualcomm Hexagon HTP CDSP via IDspService
+hal_client_domain(isolated_compute_app, vendor_hal_dspmanager)
+allow isolated_compute_app vendor_qdsp_device:chr_file { ioctl read };
+allow isolated_compute_app vendor_dspservice:fd use;
+allow isolated_compute_app vendor_dspservice:memfd_file { read write getattr map };
+allow vendor_dspservice isolated_compute_app:memfd_file { read write getattr map };

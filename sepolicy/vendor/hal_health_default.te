@@ -1,0 +1,5 @@
+# The usb and wireless power supplies live below the mca charger node
+allow hal_health_default vendor_sysfs_xm_power:dir r_dir_perms;
+allow hal_health_default vendor_sysfs_xm_power:file r_file_perms;
+allow hal_health_default vendor_sysfs_xm_power:lnk_file r_file_perms;
+r_dir_file(hal_health_default, vendor_sysfs_battery_supply)

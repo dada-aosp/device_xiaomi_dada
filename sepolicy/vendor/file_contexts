@@ -1,0 +1,101 @@
+# Binaries
+/(odm|vendor/odm)/bin/hw/android\.hardware\.gnss-aidl-service-qti      u:object_r:vendor_hal_gnss_qti_exec:s0
+/(odm|vendor/odm)/bin/hw/vendor\.qti\.camera\.provider-service_64     u:object_r:hal_camera_default_exec:s0
+/(odm|vendor/odm)/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service   u:object_r:hal_touchfeature_xiaomi_default_exec:s0
+/(odm|vendor/odm)/bin/hw/vendor\.xiaomi\.sensor\.citsensorservice\.aidl u:object_r:hal_citsensorservice_xiaomi_default_exec:s0
+/vendor/bin/batterysecret                                           u:object_r:batterysecret_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.xiaomi u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.ir-service\.xiaomi                u:object_r:hal_ir_default_exec:s0
+/vendor/bin/hw/android\.hardware\.nfc-service\.st                   u:object_r:hal_nfc_default_exec:s0
+/vendor/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal  u:object_r:hal_sensors_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.micharge-service           u:object_r:hal_micharge_xiaomi_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.misys\.common-service\.xiaomi u:object_r:hal_misys_xiaomi_default_exec:s0
+/vendor/bin/mi_thermald                                             u:object_r:mi_thermald_exec:s0
+
+# Block devices
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(countrycode|idmanager|modemfirmware)_[ab] u:object_r:vendor_custom_ab_block_device:s0
+
+# Data
+/data/vendor/fpdump(/.*)?                                           u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/thermal(/.*)?                                          u:object_r:thermal_data_file:s0
+/data/vendor/touch(/.*)?                                            u:object_r:vendor_touch_data_file:s0
+/data/vendor/touch_state(/.*)?                                      u:object_r:vendor_touch_data_file:s0
+
+# Devices
+/dev/dio_dma_mapper_misc                                            u:object_r:vendor_dio_dma_mapper_device:s0
+/dev/ir_spi                                                         u:object_r:ir_spi_device:s0
+/dev/mi_display/disp_feature                                        u:object_r:vendor_displayfeature_device:s0
+/dev/xiaomi-fp                                                      u:object_r:vendor_fingerprint_device:s0
+/dev/xiaomi-thp                                                     u:object_r:touchfeature_device:s0
+/dev/xiaomi-touch                                                   u:object_r:touchfeature_device:s0
+/dev/xiaomi-touch-knock                                             u:object_r:touchfeature_device:s0
+
+# Persist
+/mnt/vendor/persist/camera(/.*)?                                    u:object_r:camera_persist_file:s0
+/mnt/vendor/persist/fingerprint(/.*)?                               u:object_r:vendor_fingerprint_data_file:s0
+/mnt/vendor/persist/touch(/.*)?                                     u:object_r:persist_touch_file:s0
+
+# Sysfs
+/sys/devices/platform/soc/188101c\.remoteproc-spss/remoteproc/remoteproc[0-9]+/coredump    u:object_r:vendor_sysfs_ssr_toggle:s0
+/sys/devices/platform/soc/3000000\.remoteproc-adsp/remoteproc/remoteproc[0-9]+/coredump    u:object_r:vendor_sysfs_ssr_toggle:s0
+/sys/devices/platform/soc/32300000\.remoteproc-cdsp/remoteproc/remoteproc[0-9]+/coredump   u:object_r:vendor_sysfs_ssr_toggle:s0
+/sys/devices/platform/soc/4080000\.remoteproc-mss/remoteproc/remoteproc[0-9]+/coredump     u:object_r:vendor_sysfs_ssr_toggle:s0
+/sys/devices/platform/soc/a3380000\.remoteproc-soccp/remoteproc/remoteproc[0-9]+/coredump  u:object_r:vendor_sysfs_ssr_toggle:s0
+
+# dada-specific
+# Face HAL
+/odm/bin/hw/mifaced                                          u:object_r:hal_face_default_exec:s0
+/data/vendor/face(/.*)?                                      u:object_r:face_vendor_data_file:s0
+
+# MiTEE
+/odm/bin/tee-supplicant                                      u:object_r:tee_exec:s0
+/dev/tee0                                                    u:object_r:mitee_device:s0
+/dev/teepriv0                                                u:object_r:mitee_device:s0
+/data/vendor/mitee(/.*)?                                     u:object_r:mitee_data_file:s0
+/mnt/vendor/persist/mitee(/.*)?                              u:object_r:mitee_persist_file:s0
+
+# Modem firmware for China-market hardware
+/vendor/firmware/modemfirmware-cn\.img                       u:object_r:vendor_modem_firmware_cn_file:s0
+
+# PowerShare
+
+# StrongBox and Weaver applets on the secure element
+/odm/bin/hw/android\.hardware\.security\.keymint-service\.strongbox-thales u:object_r:vendor_hal_keymint_strongbox_exec:s0
+/odm/bin/hw/android\.hardware\.weaver-service\.thales                    u:object_r:vendor_hal_weaver_default_exec:s0
+
+# Same process HALs, loaded into app processes by the graphics mapper and camera clients
+/odm/lib64/libanc_single_bokeh\.so         u:object_r:same_process_hal_file:s0
+/odm/lib64/libc\+\+_shared\.so             u:object_r:same_process_hal_file:s0
+/odm/lib64/libcamxexternalformatutils\.so  u:object_r:same_process_hal_file:s0
+/odm/lib64/libhta_hexagon_runtime_snpe\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libmiaio_head_seg\.so           u:object_r:same_process_hal_file:s0
+/odm/lib64/libmialgo_ai_vision\.so         u:object_r:same_process_hal_file:s0
+/odm/lib64/libmialgo_utils\.so             u:object_r:same_process_hal_file:s0
+/odm/lib64/libmiocr\.so                    u:object_r:same_process_hal_file:s0
+/odm/lib64/libmiphone_capture_bokeh\.so    u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnHtp\.so                   u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnHtpV79Stub\.so            u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnSystem\.so                u:object_r:same_process_hal_file:s0
+/odm/lib64/libSNPE\.so                     u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHta\.so                  u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHtpPrepare\.so           u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHtpV79Stub\.so           u:object_r:same_process_hal_file:s0
+/odm/lib64/libxmi_slow_motion_mein\.so     u:object_r:same_process_hal_file:s0
+/odm/lib/rfsa/adsp/libCalculator_skel\.so  u:object_r:same_process_hal_file:s0
+/odm/lib/rfsa/adsp/libQnnHtpV79Skel\.so    u:object_r:same_process_hal_file:s0
+/odm/lib/rfsa/adsp/libSnpeHtpV79Skel\.so   u:object_r:same_process_hal_file:s0
+/vendor/lib64/libopencv_core_se\.so        u:object_r:same_process_hal_file:s0
+/vendor/lib64/libopencv_imgproc_se\.so     u:object_r:same_process_hal_file:s0
+/vendor/lib64/libSEGModel\.so              u:object_r:same_process_hal_file:s0
+/vendor/bin/hw/vendor\.xiaomi\.dada\.powercontrol-service    u:object_r:hal_dada_powercontrol_default_exec:s0
+/(odm|vendor/odm)/bin/hw/vendor\.qti\.hardware\.lights\.service  u:object_r:hal_light_default_exec:s0
+/(odm|vendor/odm)/lib64/libQnnHtpNetRunExtensions\.so               u:object_r:same_process_hal_file:s0
+/(odm|vendor/odm)/lib64/libQnnHtpV79CalculatorStub\.so              u:object_r:same_process_hal_file:s0
+/(odm|vendor/odm)/lib64/libSnpeHtpV79CalculatorStub\.so             u:object_r:same_process_hal_file:s0
+/(odm|vendor/odm)/lib64/libQnnModelDlc\.so                          u:object_r:same_process_hal_file:s0
+# Dolby Audio Codec2 & DMS HAL
+/vendor/bin/hw/vendor\.dolby\.dms\.service                     u:object_r:hal_aidl_dms_default_exec:s0
+/vendor/bin/hw/vendor\.dolby\.media\.c2-default-service-dax    u:object_r:mediacodec_exec:s0
+/data/vendor/dolby(/.*)?                                        u:object_r:vendor_dolby_data_file:s0
+/sys/devices/platform/soc/1d84000\.ufshc/host0/target0:0:0/0:0:0:4/block/sdf/queue/read_ahead_kb  u:object_r:vendor_sysfs_sd:s0
+/sys/devices/platform/soc/1d84000\.ufshc/host0/target0:0:0/0:0:0:5/block/sde/queue/read_ahead_kb  u:object_r:vendor_sysfs_sd:s0

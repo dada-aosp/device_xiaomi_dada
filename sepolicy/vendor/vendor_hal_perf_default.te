@@ -1,0 +1,7 @@
+# Perf HAL thermal state and boost node access
+r_dir_file(vendor_hal_perf_default, sysfs_thermal)
+allow vendor_hal_perf_default sysfs_thermal:file w_file_perms;
+r_dir_file(vendor_hal_perf_default, thermal_data_file)
+r_dir_file(vendor_hal_perf_default, vendor_shsusrd)
+dontaudit vendor_hal_perf_default { hal_camera_default hal_fingerprint_default }:dir search;
+allow vendor_hal_perf_default mediacodec:dir search;

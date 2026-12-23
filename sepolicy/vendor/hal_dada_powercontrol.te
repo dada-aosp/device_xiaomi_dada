@@ -1,0 +1,21 @@
+# Xiaomi 15 bypass charging and reverse wireless charging AIDL HAL
+binder_call(hal_dada_powercontrol_client, hal_dada_powercontrol_server)
+binder_call(hal_dada_powercontrol_server, hal_dada_powercontrol_client)
+
+hal_attribute_service(hal_dada_powercontrol, hal_dada_powercontrol_service)
+binder_use(hal_dada_powercontrol_server)
+
+type hal_dada_powercontrol_default, domain;
+hal_server_domain(hal_dada_powercontrol_default, hal_dada_powercontrol)
+
+type hal_dada_powercontrol_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_dada_powercontrol_default)
+
+# Bypass charging (/sys/class/xm_power/...) and reverse wireless charging (mca_strategy_wireless_revchg_class)
+r_dir_file(hal_dada_powercontrol_default, vendor_sysfs_xm_power)
+allow hal_dada_powercontrol_default vendor_sysfs_xm_power:file w_file_perms;
+r_dir_file(hal_dada_powercontrol_default, vendor_sysfs_battery_supply)
+allow hal_dada_powercontrol_default vendor_sysfs_battery_supply:file w_file_perms;
+
+# DadaPowerControl system_app client
+hal_client_domain(system_app, hal_dada_powercontrol)

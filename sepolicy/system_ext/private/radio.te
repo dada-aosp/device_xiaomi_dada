@@ -1,0 +1,2 @@
+# DadaEsimSwitcher (sharedUserId=android.uid.phone) invokes IQtiRadioConfig/default
+hal_client_domain(radio, hal_telephony)

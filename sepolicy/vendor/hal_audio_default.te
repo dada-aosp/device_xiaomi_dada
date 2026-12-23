@@ -1,0 +1,9 @@
+# The prebuilt PAL reports active capture to the wireless charger through the
+# Xiaomi charging service, and fails to open the device without it
+hal_client_domain(hal_audio_default, hal_micharge_xiaomi)
+
+# device/qcom/sepolicy_vndr guards set_prop(hal_audio, vendor_audio_prop)
+# behind userdebug_or_eng, blocking libar-pal from updating
+# vendor.audio.voice.receiver.status on user builds
+set_prop(hal_audio_default, vendor_audio_prop)
+get_prop(hal_audio_default, vendor_pd_locater_dbg_prop)
