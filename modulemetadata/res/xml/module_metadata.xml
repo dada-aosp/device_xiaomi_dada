@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module-metadata xmlns:android="http://schemas.android.com/apk/res/android">
+    <module name="@string/module_name_0" packageName="com.android.adbd" isHidden="false" />
+    <module name="@string/module_name_1" packageName="com.android.adservices" isHidden="false" />
+    <module name="@string/module_name_2" packageName="com.android.appsearch" isHidden="false" />
+    <module name="@string/module_name_3" packageName="com.android.art" isHidden="false" />
+    <module name="@string/module_name_4" packageName="com.android.bt" isHidden="false" />
+    <module name="@string/module_name_5" packageName="com.android.cellbroadcast" isHidden="false" />
+    <module name="@string/module_name_6" packageName="com.android.configinfrastructure" isHidden="false" />
+    <module name="@string/module_name_7" packageName="com.android.conscrypt" isHidden="false" />
+    <module name="@string/module_name_8" packageName="com.android.crashrecovery" isHidden="false" />
+    <module name="@string/module_name_9" packageName="com.android.devicelock" isHidden="false" />
+    <module name="@string/module_name_10" packageName="com.android.healthfitness" isHidden="false" />
+    <module name="@string/module_name_11" packageName="com.android.i18n" isHidden="false" />
+    <module name="@string/module_name_12" packageName="com.android.ipsec" isHidden="false" />
+    <module name="@string/module_name_13" packageName="com.android.media" isHidden="false" />
+    <module name="@string/module_name_14" packageName="com.android.media.swcodec" isHidden="false" />
+    <module name="@string/module_name_15" packageName="com.android.mediaprovider" isHidden="false" />
+    <module name="@string/module_name_16" packageName="com.android.neuralnetworks" isHidden="false" />
+    <module name="@string/module_name_17" packageName="com.android.nfcservices" isHidden="false" />
+    <module name="@string/module_name_18" packageName="com.android.npumanager" isHidden="false" />
+    <module name="@string/module_name_19" packageName="com.android.ondevicepersonalization" isHidden="false" />
+    <module name="@string/module_name_20" packageName="com.android.os.statsd" isHidden="false" />
+    <module name="@string/module_name_21" packageName="com.android.permission" isHidden="false" />
+    <module name="@string/module_name_22" packageName="com.android.profiling" isHidden="false" />
+    <module name="@string/module_name_23" packageName="com.android.resolv" isHidden="false" />
+    <module name="@string/module_name_24" packageName="com.android.rkpd" isHidden="false" />
+    <module name="@string/module_name_25" packageName="com.android.runtime" isHidden="false" />
+    <module name="@string/module_name_26" packageName="com.android.scheduling" isHidden="false" />
+    <module name="@string/module_name_27" packageName="com.android.sdkext" isHidden="false" />
+    <module name="@string/module_name_28" packageName="com.android.telephonycore" isHidden="false" />
+    <module name="@string/module_name_29" packageName="com.android.tethering" isHidden="false" />
+    <module name="@string/module_name_30" packageName="com.android.tzdata" isHidden="false" />
+    <module name="@string/module_name_31" packageName="com.android.uprobestats" isHidden="false" />
+    <module name="@string/module_name_32" packageName="com.android.uwb" isHidden="false" />
+    <module name="@string/module_name_33" packageName="com.android.virt" isHidden="false" />
+    <module name="@string/module_name_34" packageName="com.android.webapp" isHidden="false" />
+    <module name="@string/module_name_35" packageName="com.android.wifi" isHidden="false" />
+    <module name="@string/module_name_36" packageName="com.google.android.extservices" isHidden="false" />
+</module-metadata>

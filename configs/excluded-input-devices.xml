@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Linux Foundation
+     SPDX-License-Identifier: BSD-3-Clause
+-->
+<devices>
+    <device name="qti-haptics"/>
+    <device name="qcom-hv-haptics"/>
+    <device name="awinic_haptic"/>
+    <device name="si_haptic"/>
+</devices>

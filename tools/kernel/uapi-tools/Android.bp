@@ -1,0 +1,17 @@
+// Host tools exported for Qualcomm CLO UAPI kernel header genrules
+// (normally provided by kernel_platform when kernel is built in-tree).
+
+sh_binary_host {
+    name: "headers_install.sh",
+    src: "headers_install.sh",
+}
+
+cc_binary_host {
+    name: "unifdef",
+    srcs: ["unifdef.c"],
+    cflags: [
+        "-Wno-unused-parameter",
+        "-Wno-sign-compare",
+        "-Wno-implicit-fallthrough",
+    ],
+}

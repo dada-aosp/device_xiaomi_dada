@@ -1,0 +1,20 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on init
+    # Reduce burst latency and align default socket buffers with BBR+FQ
+    write /proc/sys/net/core/rmem_default 524288
+    write /proc/sys/net/core/wmem_default 262144
+    write /proc/sys/net/ipv4/tcp_rmem "131072 1048576 16777216"
+    write /proc/sys/net/core/wmem_max 16777216
+    write /proc/sys/net/ipv4/tcp_wmem "65536 524288 16777216"
+    write /proc/sys/net/ipv4/tcp_slow_start_after_idle 0
+    write /proc/sys/net/ipv4/tcp_notsent_lowat 131072
+    write /proc/sys/net/ipv4/tcp_mtu_probing 1
+
+# Override /vendor/etc/init/nicmd.rc (8 MiB) after late vendor init completes
+on property:sys.boot_completed=1
+    write /proc/sys/net/core/wmem_max 16777216
+    write /proc/sys/net/ipv4/tcp_wmem "65536 524288 16777216"

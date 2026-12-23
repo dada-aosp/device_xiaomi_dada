@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Main components</string>
+    <string name="module_name_0" translatable="false">ADB</string>
+    <string name="module_name_1" translatable="false">Ad Services</string>
+    <string name="module_name_2" translatable="false">AppSearch</string>
+    <string name="module_name_3" translatable="false">Android Runtime</string>
+    <string name="module_name_4" translatable="false">Bluetooth</string>
+    <string name="module_name_5" translatable="false">Cell Broadcast</string>
+    <string name="module_name_6" translatable="false">Config Infrastructure</string>
+    <string name="module_name_7" translatable="false">Conscrypt</string>
+    <string name="module_name_8" translatable="false">Crash Recovery</string>
+    <string name="module_name_9" translatable="false">Device Lock</string>
+    <string name="module_name_10" translatable="false">Health Connect</string>
+    <string name="module_name_11" translatable="false">ICU Data</string>
+    <string name="module_name_12" translatable="false">IPsec</string>
+    <string name="module_name_13" translatable="false">Media</string>
+    <string name="module_name_14" translatable="false">Media Software Codec</string>
+    <string name="module_name_15" translatable="false">Media Provider</string>
+    <string name="module_name_16" translatable="false">Neural Networks</string>
+    <string name="module_name_17" translatable="false">NFC Services</string>
+    <string name="module_name_18" translatable="false">NPU Manager</string>
+    <string name="module_name_19" translatable="false">On-Device Personalization</string>
+    <string name="module_name_20" translatable="false">Statsd</string>
+    <string name="module_name_21" translatable="false">Permissions</string>
+    <string name="module_name_22" translatable="false">Profiling</string>
+    <string name="module_name_23" translatable="false">DNS Resolver</string>
+    <string name="module_name_24" translatable="false">Remote Key Provisioning</string>
+    <string name="module_name_25" translatable="false">Core Runtime</string>
+    <string name="module_name_26" translatable="false">Scheduling</string>
+    <string name="module_name_27" translatable="false">SDK Extensions</string>
+    <string name="module_name_28" translatable="false">Telephony Core</string>
+    <string name="module_name_29" translatable="false">Tethering</string>
+    <string name="module_name_30" translatable="false">Time Zone Data</string>
+    <string name="module_name_31" translatable="false">Uprobe Stats</string>
+    <string name="module_name_32" translatable="false">UWB</string>
+    <string name="module_name_33" translatable="false">Virtualization</string>
+    <string name="module_name_34" translatable="false">WebApp</string>
+    <string name="module_name_35" translatable="false">Wi-Fi</string>
+    <string name="module_name_36" translatable="false">ExtServices</string>
+</resources>

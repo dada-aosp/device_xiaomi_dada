@@ -1,0 +1,341 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Iscle <albertiscle9@gmail.com>
+Date: Thu, 12 Nov 2026 11:51:59 +0100
+Subject: [PATCH] MiuiCamera: Use the stock mod_device
+
+The app reads ro.product.mod_device to tell global builds from Chinese
+ones and asks for MIUI's Security Center on the latter. Use the stock
+value directly instead of setting the property system-wide.
+---
+ smali/S5/c.smali                              |  8 +--
+ .../camera/module/AmbilightModule.smali       |  6 +--
+ smali_classes10/Ur/b.smali                    |  6 +--
+ smali_classes2/Mz/a.smali                     |  8 +--
+ smali_classes3/Zf/c.smali                     |  6 +--
+ smali_classes3/cb/d.smali                     |  6 +--
+ smali_classes3/com/market/sdk/k$c.smali       |  4 +-
+ smali_classes4/Ai/h.smali                     |  8 +--
+ smali_classes4/Bg/a$c.smali                   | 47 +-----------------
+ smali_classes4/Tg/a$a.smali                   |  6 +--
+ .../com/xiaomi/cam/watermark/a.smali          |  8 +--
+ smali_classes4/hi/B.smali                     |  8 +--
+ .../pickerwidget/widget/NumberPicker.smali    | 49 +------------------
+ 13 files changed, 13 insertions(+), 157 deletions(-)
+
+diff --git a/smali/S5/c.smali b/smali/S5/c.smali
+index af5fbcfc..e15378c1 100644
+--- a/smali/S5/c.smali
++++ b/smali/S5/c.smali
+@@ -175,13 +175,7 @@
+     goto :goto_0
+ 
+     :cond_1
+-    const-string v0, "ro.product.mod_device"
+-
+-    const-string v1, ""
+-
+-    invoke-static {v0, v1}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "dada_eea_global"
+ 
+     if-eqz v0, :cond_2
+ 
+diff --git a/smali/com/android/camera/module/AmbilightModule.smali b/smali/com/android/camera/module/AmbilightModule.smali
+index 277863fe..f1b5c1b4 100644
+--- a/smali/com/android/camera/module/AmbilightModule.smali
++++ b/smali/com/android/camera/module/AmbilightModule.smali
+@@ -3810,11 +3810,7 @@
+ 
+     if-nez v1, :cond_4
+ 
+-    const-string v1, "ro.product.mod_device"
+-
+-    invoke-static {v1}, Lnt/g;->a(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
++    const-string v1, "dada_eea_global"
+ 
+     if-eqz v1, :cond_2
+ 
+diff --git a/smali_classes10/Ur/b.smali b/smali_classes10/Ur/b.smali
+index cd74a6a8..f7c549ae 100644
+--- a/smali_classes10/Ur/b.smali
++++ b/smali_classes10/Ur/b.smali
+@@ -27,11 +27,7 @@
+ 
+     sget-object v2, Landroid/os/Build;->DEVICE:Ljava/lang/String;
+ 
+-    const-string v3, "ro.product.mod_device"
+-
+-    invoke-static {v3, v2}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
++    const-string v3, "dada_eea_global"
+ 
+     const-string v4, "get(...)"
+ 
+diff --git a/smali_classes2/Mz/a.smali b/smali_classes2/Mz/a.smali
+index 95837976..9925f50d 100644
+--- a/smali_classes2/Mz/a.smali
++++ b/smali_classes2/Mz/a.smali
+@@ -27,13 +27,7 @@
+ .method static constructor <clinit>()V
+     .locals 6
+ 
+-    const-string v0, "ro.product.mod_device"
+-
+-    const-string v1, ""
+-
+-    invoke-static {v0, v1}, Lmiuix/core/util/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "dada_eea_global"
+ 
+     const-string v1, "_global"
+ 
+diff --git a/smali_classes3/Zf/c.smali b/smali_classes3/Zf/c.smali
+index 26bc7e3f..73cab40a 100644
+--- a/smali_classes3/Zf/c.smali
++++ b/smali_classes3/Zf/c.smali
+@@ -223,11 +223,7 @@
+ 
+     sput-boolean v0, LZf/c;->l:Z
+ 
+-    const-string/jumbo v0, "ro.product.mod_device"
+-
+-    invoke-static {v0, v3}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "dada_eea_global"
+ 
+     const-string v3, "_global"
+ 
+diff --git a/smali_classes3/cb/d.smali b/smali_classes3/cb/d.smali
+index 447aac39..f5eb8796 100644
+--- a/smali_classes3/cb/d.smali
++++ b/smali_classes3/cb/d.smali
+@@ -369,11 +369,7 @@
+ 
+     sput-object v0, Lcb/d;->v:Ljava/lang/String;
+ 
+-    const-string/jumbo v0, "ro.product.mod_device"
+-
+-    invoke-static {v0, v4}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "dada_eea_global"
+ 
+     sput-object v0, Lcb/d;->w:Ljava/lang/String;
+ 
+diff --git a/smali_classes3/com/market/sdk/k$c.smali b/smali_classes3/com/market/sdk/k$c.smali
+index a55478bc..4d5d6b3e 100644
+--- a/smali_classes3/com/market/sdk/k$c.smali
++++ b/smali_classes3/com/market/sdk/k$c.smali
+@@ -663,9 +663,7 @@
+     const-string/jumbo v0, "ro.product.mod_device"
+ 
+     :try_start_4
+-    invoke-static {v0, v4}, Lcom/market/sdk/h;->a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v5
++    const-string v5, "dada_eea_global"
+ 
+     const-string v12, "_alpha"
+ 
+diff --git a/smali_classes4/Ai/h.smali b/smali_classes4/Ai/h.smali
+index f212183f..14753c21 100644
+--- a/smali_classes4/Ai/h.smali
++++ b/smali_classes4/Ai/h.smali
+@@ -242,13 +242,7 @@
+     move p0, v1
+ 
+     :goto_6
+-    const-string v0, "ro.product.mod_device"
+-
+-    const-string v6, ""
+-
+-    invoke-static {v0, v6}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "dada_eea_global"
+ 
+     invoke-static {v0, v2}, LMw/m;->g(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+diff --git a/smali_classes4/Bg/a$c.smali b/smali_classes4/Bg/a$c.smali
+index 7874242c..607cd020 100644
+--- a/smali_classes4/Bg/a$c.smali
++++ b/smali_classes4/Bg/a$c.smali
+@@ -50,53 +50,8 @@
+ .method public final invoke()Ljava/lang/Object;
+     .locals 2
+ 
+-    const-string p0, "ro.product.mod_device"
++    const-string p0, "dada_eea_global"
+ 
+-    :try_start_0
+-    const-string v0, "android.os.SystemProperties"
+-
+-    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v0
+-
+-    const-class v1, Ljava/lang/String;
+-
+-    filled-new-array {v1}, [Ljava/lang/Class;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, LBg/c;->a(Ljava/lang/Class;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+-
+-    move-result-object v0
+-
+-    filled-new-array {p0}, [Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    const/4 v1, 0x0
+-
+-    invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    const-string v0, "null cannot be cast to non-null type kotlin.String"
+-
+-    invoke-static {p0, v0}, LMw/m;->f(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    check-cast p0, Ljava/lang/String;
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    goto :goto_0
+-
+-    :catchall_0
+-    move-exception p0
+-
+-    invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
+-
+-    const-string p0, ""
+-
+-    :goto_0
+     const/4 v0, 0x0
+ 
+     const-string v1, "_global"
+diff --git a/smali_classes4/Tg/a$a.smali b/smali_classes4/Tg/a$a.smali
+index 571ab654..a95bd2cc 100644
+--- a/smali_classes4/Tg/a$a.smali
++++ b/smali_classes4/Tg/a$a.smali
+@@ -50,11 +50,7 @@
+ .method public final invoke()Ljava/lang/Object;
+     .locals 2
+ 
+-    const-string p0, "ro.product.mod_device"
+-
+-    invoke-static {p0}, LTg/a;->a(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p0
++    const-string p0, "dada_eea_global"
+ 
+     const/4 v0, 0x0
+ 
+diff --git a/smali_classes4/com/xiaomi/cam/watermark/a.smali b/smali_classes4/com/xiaomi/cam/watermark/a.smali
+index 0ab1f766..c0eb5ab8 100644
+--- a/smali_classes4/com/xiaomi/cam/watermark/a.smali
++++ b/smali_classes4/com/xiaomi/cam/watermark/a.smali
+@@ -857,13 +857,7 @@
+     :goto_a
+     sget-object v3, Lhi/r;->a:Lww/n;
+ 
+-    const-string v3, "ro.product.mod_device"
+-
+-    const-string v4, ""
+-
+-    invoke-static {v3, v4}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
++    const-string v3, "dada_eea_global"
+ 
+     if-eqz v3, :cond_14
+ 
+diff --git a/smali_classes4/hi/B.smali b/smali_classes4/hi/B.smali
+index e0ae2274..3da04d8a 100644
+--- a/smali_classes4/hi/B.smali
++++ b/smali_classes4/hi/B.smali
+@@ -100,13 +100,7 @@
+     :cond_1
+     sget-object v2, Lhi/r;->a:Lww/n;
+ 
+-    const-string v2, "ro.product.mod_device"
+-
+-    const-string v3, ""
+-
+-    invoke-static {v2, v3}, Lnt/g;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v2
++    const-string v2, "dada_eea_global"
+ 
+     if-eqz v2, :cond_2
+ 
+diff --git a/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali b/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali
+index 443b4745..c093e37c 100644
+--- a/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali
++++ b/smali_classes4/miuix/pickerwidget/widget/NumberPicker.smali
+@@ -6101,54 +6101,7 @@
+ 
+     if-nez v0, :cond_0
+ 
+-    const-string v0, "android.os.SystemProperties"
+-
+-    :try_start_0
+-    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+-
+-    move-result-object v0
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception v2
+-
+-    const-string v3, "Cant find class "
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string v3, "ReflectUtil"
+-
+-    invoke-static {v3, v0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+-
+-    const/4 v0, 0x0
+-
+-    :goto_0
+-    const-class v2, Ljava/lang/String;
+-
+-    filled-new-array {v2, v2}, [Ljava/lang/Class;
+-
+-    move-result-object v2
+-
+-    const-string v3, "ro.product.mod_device"
+-
+-    const-string v4, ""
+-
+-    filled-new-array {v3, v4}, [Ljava/lang/Object;
+-
+-    move-result-object v3
+-
+-    const-string v4, "get"
+-
+-    invoke-static {v0, v4, v2, v3}, LA9/T;->c(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Ljava/lang/String;
++    const-string v0, "dada_eea_global"
+ 
+     iput-object v0, p0, Lmiuix/pickerwidget/widget/NumberPicker;->T0:Ljava/lang/String;
+ 
+-- 
+2.56.0
+

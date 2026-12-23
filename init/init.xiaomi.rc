@@ -1,0 +1,25 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on boot
+    # DC dimming (XiaomiParts)
+    chown system system /sys/class/mi_display/disp-DSI-0/disp_param
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/disp_param
+
+    # Touch gestures while the display is off (power and sensors HALs)
+    chown system system /sys/class/touch/touch_dev/fod_longpress_gesture_enabled
+    chmod 0660 /sys/class/touch/touch_dev/fod_longpress_gesture_enabled
+    chown system system /sys/class/touch/touch_dev/gesture_double_tap_enabled
+    chmod 0660 /sys/class/touch/touch_dev/gesture_double_tap_enabled
+
+    # Battery cell vendor for health HAL (BatteryHealthData)
+    chown system system /sys/class/xm_power/fg_master/cell_vendor
+
+    # Thermal profiles (XiaomiParts)
+    chown system system /sys/class/thermal/thermal_message/sconfig
+
+on post-fs-data
+    # The camera provider's offline logger expects this directory to exist
+    mkdir /data/vendor/camera/offlinelog 0770 cameraserver camera

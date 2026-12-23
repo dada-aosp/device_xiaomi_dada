@@ -1,0 +1,136 @@
+// Self-contained AOSP v34 compatibility libraries and symbol shims for Xiaomi 15 (dada)
+
+cc_library_shared {
+    name: "libaudioutils_shim",
+    shared_libs: [
+        "libaudioutils",
+    ],
+    srcs: [
+        "libaudioutils/mutex.cpp",
+    ],
+    vendor: true,
+}
+
+cc_library_shared {
+    name: "libgui_shim",
+    shared_libs: [
+        "libgui",
+        "libutils",
+    ],
+    srcs: [
+        "libgui/GraphicBufferProducer.cpp",
+        "libgui/SurfaceComposerClient.cpp",
+    ],
+    system_ext_specific: true,
+}
+
+cc_library_shared {
+    name: "libinput_shim",
+    srcs: [
+        "libinput/android_view_KeyEvent.cpp",
+        "libinput/Input.cpp",
+    ],
+    include_dirs: [
+        "frameworks/native/include",
+        "frameworks/native/libs/ui/include",
+    ],
+    shared_libs: [
+        "libandroid_runtime",
+        "libinput",
+    ],
+    compile_multilib: "64",
+    system_ext_specific: true,
+}
+
+cc_library_shared {
+    name: "libprocessgroup_shim",
+    srcs: [
+        "libprocessgroup/processgroup.cpp",
+    ],
+    shared_libs: [
+        "libprocessgroup",
+    ],
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libaudioroute-v34",
+    vendor: true,
+    strip: {
+        none: true,
+    },
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libexpat",
+        "liblog",
+        "libtinyalsa",
+        "libutils",
+    ],
+    target: {
+        android_arm64: {
+            srcs: ["vndk/v34/arm64/libaudioroute-v34.so"],
+        },
+    },
+    compile_multilib: "64",
+}
+
+cc_prebuilt_library_shared {
+    name: "libtinyxml2-v34",
+    vendor: true,
+    strip: {
+        none: true,
+    },
+    shared_libs: [
+        "liblog",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    target: {
+        android_arm64: {
+            srcs: ["vndk/v34/arm64/libtinyxml2-v34.so"],
+        },
+    },
+    compile_multilib: "64",
+}
+
+cc_prebuilt_library_shared {
+    name: "libui-v34",
+    vendor: true,
+    strip: {
+        none: true,
+    },
+    shared_libs: [
+        "android.hardware.graphics.common-V7-ndk",
+        "android.hardware.graphics.allocator-V2-ndk",
+        "android.hardware.graphics.allocator@2.0",
+        "android.hardware.graphics.allocator@3.0",
+        "android.hardware.graphics.allocator@4.0",
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@2.0",
+        "android.hardware.graphics.mapper@2.1",
+        "android.hardware.graphics.mapper@3.0",
+        "android.hardware.graphics.mapper@4.0",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libgralloctypes",
+        "libhidlbase",
+        "libsync",
+        "libutils",
+        "liblog",
+        "libvndksupport",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    target: {
+        android_arm64: {
+            srcs: ["vndk/v34/arm64/libui-v34.so"],
+        },
+    },
+    compile_multilib: "64",
+}

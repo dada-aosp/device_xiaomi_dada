@@ -1,0 +1,120 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /vendor/etc/init/hw/init.batterysecret.rc
+import /vendor/etc/init/hw/init.mi_thermald.rc
+
+on fs
+    # Cirrus Logic CS35L43 speaker protection calibration
+    mkdir /mnt/vendor/persist/audio 0775 audioserver audio
+    chmod 0666 /mnt/vendor/persist/audio/crus_calr.bin
+    chmod 0666 /mnt/vendor/persist/audio/crus_calr.txt
+
+    # Ultrasonic fingerprint sensor calibration
+    mkdir /mnt/vendor/persist/fingerprint 0770 system system
+    mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
+
+    # MiTEE secure storage
+    mkdir /mnt/vendor/persist/mitee 0775 root system
+    mkdir /mnt/vendor/persist/mitee/data 0775 root system
+
+on post-fs && property:ro.boot.hwc=CN
+    # China-market phones have a different RF transceiver, which only the
+    # China build of the modem firmware drives. The modemfirmware partition
+    # holds the Global/EEA build, so mount the China one over it, with the
+    # partition's options, before pm-service boots the modem.
+    mount vfat loop@/vendor/firmware/modemfirmware-cn.img /vendor/modem_firmware ro shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0
+    # Bind-mount China camera tuning bins and GNSS izat config over Global/EEA defaults
+    mount none /odm/lib64/camera/com.qti.tuned.dada_ofilm_ov32b40_front_ii_cn.bin /odm/lib64/camera/com.qti.tuned.dada_ofilm_ov32b40_front_ii.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_ofilm_ovx9100_wide_i_cn.bin /odm/lib64/camera/com.qti.tuned.dada_ofilm_ovx9100_wide_i.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_ofilm_s5kjn1_ultra_ii_cn.bin /odm/lib64/camera/com.qti.tuned.dada_ofilm_s5kjn1_ultra_ii.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_ofilm_s5kjn5_tele3x_ii_cn.bin /odm/lib64/camera/com.qti.tuned.dada_ofilm_s5kjn5_tele3x_ii.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_sunny_ov32b40_front_i_cn.bin /odm/lib64/camera/com.qti.tuned.dada_sunny_ov32b40_front_i.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_sunny_ovx9100_wide_ii_cn.bin /odm/lib64/camera/com.qti.tuned.dada_sunny_ovx9100_wide_ii.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_sunny_s5kjn1_ultra_i_cn.bin /odm/lib64/camera/com.qti.tuned.dada_sunny_s5kjn1_ultra_i.bin bind
+    mount none /odm/lib64/camera/com.qti.tuned.dada_sunny_s5kjn5_tele3x_i_cn.bin /odm/lib64/camera/com.qti.tuned.dada_sunny_s5kjn5_tele3x_i.bin bind
+    mount none /odm/etc/izat_device_cn.conf /odm/etc/izat_device.conf bind
+    mount none /odm/etc/permissions/empty-permissions.xml /odm/etc/permissions/android.hardware.telephony.euicc.xml bind
+    mount none /odm/etc/permissions/empty-permissions.xml /odm/etc/permissions/android.hardware.telephony.euicc.mep.xml bind
+
+on firmware_mounts_complete
+    # MiTEE, Xiaomi's TEE, runs in a virtual machine that tee-supplicant
+    # starts and then serves storage for
+    chown system system /dev/tee0
+    chmod 0660 /dev/tee0
+    chown system system /dev/teepriv0
+    chmod 0660 /dev/teepriv0
+    start tee-supplicant
+
+on boot
+    # Finger state lines of the fingerprint driver, driven by the UDFPS handler
+    chown system system /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
+    chmod 0660 /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
+    chown system system /sys/bus/platform/devices/soc:xiaomi_fingerprint/intr2
+    chmod 0660 /sys/bus/platform/devices/soc:xiaomi_fingerprint/intr2
+
+    # PowerControl (bypass charging & reverse wireless charging) safety defaults
+    chown system system /sys/class/xm_power/charger/charge_interface/charging_enabled
+    chmod 0660 /sys/class/xm_power/charger/charge_interface/charging_enabled
+    write /sys/class/xm_power/charger/charge_interface/charging_enabled 1
+    chown system system /sys/devices/platform/soc/soc:mca_strategy_wireless_revchg_class/reverse_chg_mode
+    chmod 0660 /sys/devices/platform/soc/soc:mca_strategy_wireless_revchg_class/reverse_chg_mode
+
+on post-fs-data
+    # Ultrasonic fingerprint sensor debug data
+    mkdir /data/vendor/fpdump 0770 system system
+    mkdir /data/vendor/fpdump/qfs4008 0770 system system
+
+    # Face templates and MiTEE storage
+    mkdir /data/vendor/face 0770 system system
+    mkdir /data/vendor/mitee 0770 root system
+
+    # Thermal configurations of mi_thermald
+    mkdir /data/vendor/thermal 0771 root system
+    mkdir /data/vendor/thermal/config 0771 root system
+
+on property:sys.boot_completed=1
+    # Lift the thermal limits held while booting
+    wait /sys/class/thermal/thermal_message/boot_complete
+    write /sys/class/thermal/thermal_message/boot_complete 2
+
+    # Suspend, VM PCP cap, and F2FS userdata latency isolation (vendor_init context)
+    write /sys/power/pm_freeze_timeout 1000
+    write /sys/power/mem_sleep s2idle
+    write /proc/sys/vm/percpu_pagelist_high_fraction 430
+    write /dev/sys/fs/by-name/userdata/data_io_flag 8
+    write /dev/sys/fs/by-name/userdata/node_io_flag 8
+    write /dev/sys/fs/by-name/userdata/max_io_bytes 524288
+    write /dev/sys/fs/by-name/userdata/min_hot_blocks 0
+
+on property:vendor.mitee_vm.boot_completed=1 && property:sys.boot_completed=1
+    start vendor.face-hal
+
+service tee-supplicant /odm/bin/tee-supplicant
+    class core
+    user root
+    group system secure_element nfc drmrpc
+    capabilities SYS_RAWIO
+    disabled
+
+service vendor.face-hal /odm/bin/hw/mifaced
+    class hal
+    user system
+    group system camera
+    disabled
+
+on init && property:ro.boot.hwc=CN
+    setprop ro.vendor.radio.build_region cn
+    setprop ro.vendor.se.type eSE,HCE,UICC
+
+on init && property:ro.boot.hwc=GL
+    setprop ro.vendor.imeisv 39
+    setprop ro.vendor.se.type HCE,UICC
+
+on init && property:ro.boot.hwc=IN
+    setprop ro.vendor.se.type HCE,UICC
+
+on property:sys.boot_completed=1 && property:ro.boot.ptcountrycode=eea
+    write /sys/class/xm_power/charger/charger_common/is_eu_model 1

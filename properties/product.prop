@@ -1,0 +1,94 @@
+# Audio
+af.fast_track_multiplier=1
+audio.deep_buffer.media=true
+audio.offload.min.duration.secs=30
+audio.offload.video=true
+media.stagefright.audio.deep=true
+ro.af.client_heap_size_kbyte=7168
+ro.config.media_vol_steps=25
+ro.config.vc_call_vol_steps=7
+
+# Bluetooth
+bluetooth.ble.allow_enc_with_bredr=true
+bluetooth.core.le_audio.codec_extension_aidl.enabled=true
+bluetooth.device_id.product_id=0x1200
+bluetooth.device_id.vendor_id=0x038F
+bluetooth.hci.timeout_milliseconds=5000
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.bap.broadcast.assist.enabled=true
+bluetooth.profile.bap.broadcast.source.enabled=true
+bluetooth.profile.bap.unicast.client.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.ccp.server.enabled=true
+bluetooth.profile.csip.set_coordinator.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hap.client.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.mcp.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=true
+bluetooth.profile.vcp.controller.enabled=true
+bluetooth.server.automatic_turn_on=true
+persist.bluetooth.a2dp_aac.vbr_supported=true
+persist.bluetooth.opus.enabled=true
+ro.bluetooth.leaudio_switcher.supported=true
+
+# Camera & Media Performance Class
+ro.miui.notch=1
+ro.odm.build.media_performance_class=35
+ro.product.camera.livephoto.support=3
+
+# Pixel UI ergonomics (One-Handed Mode & Gboard gesture padding)
+ro.support_one_handed_mode=true
+ro.com.google.ime.kb_pad_port_b=8
+ro.com.google.ime.height_ratio=1.12
+
+# ART dex2oat concurrency and background core isolation (CPUs 0-3, off VIP 4-5 and Prime 6-7)
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.boot-dex2oat-threads=8
+dalvik.vm.background-dex2oat-threads=4
+dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
+
+# ART heap & time-based GC trigger (Android 17 Pixel parity)
+dalvik.vm.heapgrowthlimit=384m
+dalvik.vm.enable_time_based_gc_trigger=true
+
+# LMKD GKI responsiveness & filecache floor (16GB keeps default swap_free_low_percentage=10)
+ro.lmk.filecache_min_kb=153600
+ro.lmk.kill_timeout_ms=50
+ro.lmk.stall_limit_critical=40
+
+# Graphics / RenderEngine & HWUI ADPF (safe with kernel uclamp_fork isolation)
+debug.renderengine.graphite=true
+debug.hwui.use_hint_manager=true
+debug.hwui.target_cpu_time_percent=70
+
+# Android 17 mmd ZRAM with lzo-rle primary + idle zstd recompression (no UFS writeback)
+mmd.zram.enabled=true
+mmd.zram.size=6442450944
+mmd.zram.comp_algorithm=lzo-rle
+mmd.zram.device_priority=32758
+mmd.zram.recompression.enabled=true
+mmd.zram.recompression.algorithm=zstd
+mmd.zram.writeback.enabled=false
+
+# Remote Key Provisioning (RKP) & Cryptographic Factory-Reset Hygiene
+remote_provisioning.enable_rkpd=true
+remote_provisioning.hostname=remoteprovisioning.googleapis.com
+remote_provisioning.strongbox.rkp_only=true
+ro.crypto.metadata_init_delete_all_keys.enabled=true
+
+# Device Characteristics & Powered-Off Finding
+ro.bluetooth.finder.supported=true
+bluetooth.core.le.max_number_of_concurrent_connections=10
+
+# Dalvik Heap for 12/16 GB RAM
+dalvik.vm.heapsize=768m
+dalvik.vm.heapmaxfree=48m

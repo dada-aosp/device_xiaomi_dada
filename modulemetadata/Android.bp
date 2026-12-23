@@ -1,0 +1,15 @@
+android_app {
+    name: "DadaModuleMetadata",
+    sdk_version: "current",
+    product_specific: true,
+    overrides: [
+        "ModuleMetadata",
+        "ModuleMetadataGoogle",
+    ],
+    optimize: {
+        enabled: false,
+    },
+    dex_preopt: {
+        enabled: false,
+    },
+}

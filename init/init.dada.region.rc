@@ -1,0 +1,28 @@
+# Region properties for closed-source Xiaomi HALs and KeyMint ID attestation (runs in init domain)
+
+on early-init
+    setprop ro.product.brand_for_attestation Xiaomi
+    setprop ro.product.device_for_attestation dada
+    setprop ro.product.manufacturer_for_attestation Xiaomi
+
+on early-init && property:ro.boot.hwc=CN
+    setprop ro.miui.build.region cn
+    setprop ro.miui.region CN
+    setprop ro.product.model_for_attestation 24129PN74C
+
+on early-init && property:ro.boot.hwc=GL
+    setprop ro.miui.build.region eea
+    setprop ro.miui.region EU
+    setprop ro.product.model_for_attestation 24129PN74G
+
+on early-init && property:ro.boot.hwc=IN
+    setprop ro.miui.build.region global
+    setprop ro.miui.region IN
+
+on early-init && property:ro.boot.ptcountrycode=cn
+    setprop ro.product.name_for_attestation dada
+    setprop ro.product.mod_device dada
+
+on early-init && property:ro.boot.ptcountrycode=eea
+    setprop ro.product.name_for_attestation dada_eea
+    setprop ro.product.mod_device dada_eea_global

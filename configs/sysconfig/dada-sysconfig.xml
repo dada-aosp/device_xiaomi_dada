@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <allow-in-power-save package="com.google.android.deskclock" />
+    <allow-in-power-save package="com.android.cellbroadcastreceiver.module" />
+    <install-in-user-type package="com.android.camera">
+        <install-in user-type="FULL" />
+        <install-in user-type="PROFILE" />
+    </install-in-user-type>
+</config>
