@@ -1,0 +1,43 @@
+dada-aosp device_xiaomi_dada
+Copyright (C) 2026 dada-aosp
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE),
+except where individual files carry their own license or copyright notices.
+
+Upstream attribution and modification notice (Apache License 2.0, Section 4):
+
+1. Xiaomi 15 (dada) and SM8750 LineageOS device trees
+   - https://github.com/xiaomi-dada/device_xiaomi_dada
+   - https://github.com/xiaomi-dada/device_xiaomi_sm8750-common
+   - https://github.com/LineageOS
+
+   Files carrying "The LineageOS Project" copyright notices and the blob patch
+   series under tools/extract/blob-patches/ (authored by Iscle) are derived from
+   the xiaomi-dada Xiaomi 15 LineageOS device trees and The LineageOS Project.
+   Those files have been consolidated into a single-layer device tree and
+   modified for Qualcomm CodeLinaro Android 17 (LA.QSSI.17.0 and
+   LA.VENDOR.15.4.0), dual CN and EEA hardware support, offline stock OTA blob
+   extraction, SELinux policies, and device-specific configuration.
+
+2. Qualcomm Technologies, Qualcomm Innovation Center, and The Linux Foundation
+   - https://git.codelinaro.org/clo/la
+
+   Files under compat/libvmmem/, configs/excluded-input-devices.xml, init/,
+   tools/kernel/merge_dtbs.py, and vintf/ include material copyrighted by
+   Qualcomm Technologies, Inc., Qualcomm Innovation Center, Inc., and The Linux
+   Foundation under BSD-3-Clause or BSD-3-Clause-Clear terms, as stated in each
+   file header. Three scripts under init/ (init.kernel.post_boot-sun.sh,
+   init.kernel.post_boot-memory.sh, and init.kernel.post_boot-sun_default_6_2.sh)
+   carry Qualcomm Technologies, Inc. proprietary notices in their file headers
+   (the latter two also carry The Linux Foundation BSD-3-Clause notice) as
+   inherited from the upstream Qualcomm and xiaomi-dada trees.
+
+3. Other third-party components in this repository
+   - compat/libjson/: json-c (MIT License, see compat/libjson/COPYING).
+   - tools/kernel/fdtoverlaymerge/fdtoverlaymerge.c: Copyright (c) 2018, The
+     Linux Foundation (GPL-2.0).
+   - tools/kernel/fdtoverlaymerge/fdt_overlay.c, fdt_rw.c, and libfdt.h: libfdt
+     (GPL-2.0-or-later OR BSD-2-Clause).
+   - tools/kernel/uapi-tools/headers_install.sh: Linux kernel UAPI header
+     install script (GPL-2.0).
+   - tools/kernel/uapi-tools/unifdef.c: unifdef (BSD-2-Clause).
